@@ -1,6 +1,6 @@
 [project]
 name = "seismoscope"
-version = "0.1.0"
+version = "0.2.0"
 description = "Backend for seismic event collection and analysis"
 authors = [
     { name = "zhans24", email = "zhasikgaziz@gmail.com" }
@@ -15,6 +15,7 @@ dependencies = [
     "pydantic-settings>=2.6,<3",
     "psycopg[binary]>=3.2,<4",
     "redis>=5.2,<6",
+    "scikit-learn>=1.5,<2",
     "sqlalchemy[asyncio]>=2.0,<3",
     "uvicorn[standard]>=0.32,<1",
 ]

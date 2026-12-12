@@ -1,0 +1,89 @@
+{
+  "nav": { "catalogue": "Catalogue", "patterns": "Patterns", "analyses": "Analyses", "label": "Sections", "language": "Interface language", "skip": "Skip to content" },
+  "footer": "Events from USGS. Stations and records from NSF SAGE / EarthScope. Plate boundaries from PB2002 (Bird, 2003). Settlements from Open-Meteo / GeoNames. All times are UTC.",
+  "units": { "km": "{value} km", "s": "{value} s", "velocity": "µm/s", "counts": "counts", "hz": "Hz", "db": "dB" },
+  "common": {
+    "retry": "Try again", "unknownPlace": "Unknown location", "loading": "Loading…", "previous": "Previous", "next": "Next",
+    "range": "{from}–{to} of {total}", "back": "Back to catalogue", "events": "{n} event | {n} events", "stations": "{n} station | {n} stations", "records": "{n} record | {n} records"
+  },
+  "filters": {
+    "start": "Start, UTC", "end": "End, UTC", "period": "Period", "day": "Day", "week": "Week", "month": "Month", "year": "Year",
+    "magnitude": "Magnitude", "depth": "Depth, km", "from": "from", "to": "to", "region": "Region", "world": "Whole world", "country": "Country", "place": "Settlement",
+    "chooseCountry": "Choose a country", "placeName": "City or village name", "radius": "Radius, km", "noPlaces": "Nothing found", "apply": "Find events", "loading": "Searching…",
+    "problems": { "period": "The period must start before it ends", "magnitude": "Minimum magnitude is above the maximum", "depth": "Minimum depth is above the maximum", "country": "Choose a country from the list or on the map", "place": "Search for a settlement and choose it" }
+  },
+  "catalogue": {
+    "title": "Earthquake catalogue", "lead": "Choose a period and a region, then open an event to compare its records from different stations",
+    "found": "Found", "strongest": "Strongest", "truncated": "Showing the latest {n} events. Narrow the period or raise the magnitude to see the rest.",
+    "countryNote": "A country is searched as a rectangle around its borders, so nearby areas are included too.",
+    "searching": "Requesting the USGS catalogue…", "slow": "USGS is responding slowly, still waiting…", "emptyTitle": "No events found", "emptyText": "Extend the period or radius, or lower the minimum magnitude.",
+    "failed": "The catalogue did not load", "time": "Time, UTC", "magnitude": "Magnitude", "epicentre": "Epicentre", "depth": "Depth", "pages": "Catalogue pages", "sort": "Sort by {column}"
+  },
+  "map": {
+    "label": "Map of epicentres. The same events are listed in the table below", "legend": "Legend", "epicentre": "Epicentre, sized by magnitude", "convergent": "Convergent boundary", "divergent": "Divergent", "transform": "Transform",
+    "hint": "Click a country to search in it, or an epicentre to open the event"
+  },
+  "event": {
+    "title": "Event", "depth": "depth {value}", "usgs": "Event page at USGS", "stationsTitle": "Stations", "stationsLead": "Only stations with a record of this event in the EarthScope archive are shown",
+    "around": "Search around", "epicentre": "Epicentre", "place": "Settlement", "radius": "Radius, km", "channel": "Channel", "search": "Find stations", "searching": "Checking records in the EarthScope archive…",
+    "none": "No stations with {channel} records within this radius. Extend the radius or change the channel.", "chosen": "{n} of {max} selected", "nearest": "Take the nearest {n}", "clear": "Clear selection",
+    "unchecked": "The archive did not answer the check, so some stations may have no record.", "toEvent": "{value} to the epicentre", "unnamed": "Unnamed",
+    "parametersTitle": "Signal processing", "before": "Before event, s", "after": "After event, s", "low": "Filter from, Hz", "high": "Filter to, Hz",
+    "denoise": "Suppress noise", "denoiseHint": "Spectral gating based on the part before the event. Affects the plots, measurements are taken without it", "normalize": "Normalize amplitudes", "normalizeHint": "Each record is divided by its own peak",
+    "autoWindow": "The window is set from the farthest station", "start": "Compare records", "starting": "Sending…", "chooseStation": "Choose at least one station",
+    "invalidBand": "The lower filter frequency must be below the upper one"
+  },
+  "channels": { "BHZ": "BHZ, vertical", "BHN": "BHN, north–south", "BHE": "BHE, east–west", "HHZ": "HHZ, vertical, 100 Hz", "SHZ": "SHZ, short period" },
+  "analyses": { "title": "Saved analyses", "lead": "Original records and results are stored on the server and visible to every user", "empty": "No analyses yet", "emptyText": "Open an event in the catalogue and choose stations.", "created": "Created", "event": "Event", "stations": "Stations", "status": "Status", "available": "{available} of {total}", "pages": "List pages" },
+  "status": { "pending": "queued", "running": "processing", "succeeded": "ready", "failed": "no records" },
+  "analysis": {
+    "title": "Station comparison", "toEvent": "Change stations and parameters", "csv": "CSV table", "pendingTitle": "Downloading and processing records", "pendingText": "This usually takes less than a minute. You can close the page, the result will be saved.",
+    "failedTitle": "No records could be retrieved", "failedText": "Choose other stations or try later: recent records reach the archive with a delay.", "missing": "No record: {stations}", "stationFailed": "{station}: {reason}",
+    "legacy": "This analysis was made by an earlier version: amplitudes are in instrument counts and stations are not compared. Run it again for the full result.",
+    "findings": "What the records show", "patterns": "Patterns", "anomalies": "Anomalies", "noAnomalies": "No clear deviations",
+    "propagation": "Wave propagation", "propagationLead": "A station circle grows with its signal. The arcs are the calculated P and S wavefronts", "play": "Play", "pause": "Pause", "timeFromOrigin": "Time from the origin",
+    "section": "Records by distance", "sectionLead": "The farther the station, the later the wave arrives", "distance": "Distance, km", "secondsAfter": "Seconds after the event", "pick": "P arrival in the record", "predictedP": "Calculated P", "predictedS": "Calculated S",
+    "traces": "Seismograms", "ownScale": "Own scale", "commonScale": "Common scale", "scale": "Amplitude scale", "commonScaleNote": "The common scale needs all records in the same units",
+    "original": "Original MiniSEED", "peakLabel": "peak {value} {unit}", "metrics": "Measurements", "similarity": "Waveform similarity", "similarityLead": "Peak cross-correlation of 30 seconds around the P arrival. 1 means identical shape, 0 means unrelated",
+    "processing": "How it was processed", "processingText": "Mean and trend removed, ends tapered, {low}–{high} Hz band-pass filter. The P arrival is found with STA/LTA near the time calculated from the iasp91 model. The estimate is automatic and needs review by a specialist.",
+    "denoised": "Noise is suppressed in the plots.", "epicentre": "Epicentre", "normalized": "normalized amplitudes"
+  },
+  "metrics": {
+    "station": "Station", "distance_km": "Distance, km", "azimuth_deg": "Azimuth", "arrival_from_origin_seconds": "P arrival, s", "p_residual_seconds": "Off calculated, s", "peak_amplitude": "Peak, {unit}", "peak_time_seconds": "Peak time, s", "rms": "RMS, {unit}",
+    "snr_db": "Signal/noise, dB", "dominant_frequency_hz": "Dominant frequency, Hz", "spectral_centroid_hz": "Spectral centroid, Hz", "significant_duration_seconds": "Duration, s", "gap_seconds": "Gaps, s"
+  },
+  "findings": {
+    "arrival_spread": "The wave reached {first} first and {last} {seconds} s later",
+    "apparent_velocity": "Apparent P-wave velocity is {velocity} km/s (R² = {r2})",
+    "amplitude_spread": "Ground motion is strongest at {strongest}: {ratio} times that at {weakest}",
+    "amplitude_decay": "Amplitude decays with distance as R to the power {exponent} (R² = {r2})",
+    "amplitude_no_decay": "Amplitude shows no clear dependence on distance (R² = {r2}): ground and direction to the source matter more",
+    "similar_pair": "Waveforms at {a} and {b} are alike: correlation {correlation}",
+    "amplitude_above_trend": "{station}: amplitude is {ratio} times above the trend",
+    "amplitude_below_trend": "{station}: amplitude is {ratio} times below the trend",
+    "arrival_late": "{station}: P wave arrived {seconds} s later than calculated",
+    "arrival_early": "{station}: P wave arrived {seconds} s earlier than calculated",
+    "no_arrival": "{station}: no clear P arrival found",
+    "low_snr": "{station}: the signal does not stand out from noise ({snr} dB)",
+    "gaps": "{station}: {seconds} s of the record are missing and were interpolated"
+  },
+  "patterns": {
+    "title": "Patterns", "lead": "Catalogue statistics for the chosen filters and a model over all saved records", "catalogueTitle": "Event catalogue", "median": "Median magnitude", "max": "Maximum magnitude", "medianDepth": "Median depth", "count": "Events",
+    "truncated": "Based on the latest {n} events, the catalogue for this period is larger.", "gr": "Magnitude and frequency", "grLead": "How many events are at least this strong. The Gutenberg–Richter law gives a straight line on a logarithmic scale",
+    "grFit": "b = {b} ± {error}, catalogue complete from M {completeness}, events used: {n}", "grHint": "b is usually close to 1. Lower means a larger share of strong events, higher means weak ones dominate.", "grNeed": "Estimating b takes at least {n} events above the completeness magnitude.",
+    "cumulative": "Events at least this strong", "magnitudeAxis": "Magnitude", "fitLine": "Gutenberg–Richter law", "observed": "Observed", "belowCompleteness": "Below completeness",
+    "activity": "Activity", "activityLead": "Events per day | Events per {n} days", "depth": "Source depth", "shallow": "Shallow, under 70 km", "intermediate": "Intermediate, 70–300 km", "deep": "Deep, over 300 km",
+    "clusters": "Clusters", "clustersLead": "DBSCAN: at least {min} events within {radius} km of each other. Clusters hold {share}% of events", "noClusters": "No clusters found", "strongest": "Strongest event", "size": "Events", "span": "Period", "more": "Showing the {shown} largest of {total}",
+    "anomalies": "Unusual events", "anomaliesLead": "IsolationForest compares magnitude, depth and distance to neighbouring events", "reason": "What stands out",
+    "reasons": { "magnitude": "magnitude {value}", "depth": "depth {value}", "isolation": "nearest event {value} away", "amplitude": "amplitude", "snr": "signal-to-noise ratio", "frequency": "frequency", "duration": "duration" },
+    "needEvents": "At least {n} events are needed. Extend the period or lower the magnitude.", "recordsTitle": "Saved records", "recordsLead": "{records} records from {events} events and {stations} stations. The model uses {usable} of them, with amplitude in µm/s and signal above noise",
+    "motion": "Amplitude and distance", "motionLead": "Peak ground velocity at each station, both scales logarithmic", "model": "lg A = {a} {b} · M {c} · lg R", "modelFit": "R² = {r2}, scatter σ = {sigma} over {n} records", "needRecords": "The model needs at least {records} records and {events} events. Records so far: {have}.",
+    "peakAxis": "Peak, µm/s", "distanceAxis": "Distance, km", "line": "Model for M {m}", "summary": "Distribution of measurements", "metric": "Measurement", "q1": "25%", "medianShort": "Median", "q3": "75%", "mean": "Mean", "std": "Std. dev.",
+    "bias": "Station character", "biasLead": "How much stronger or weaker than the model a station usually records", "ratio": "To model", "unusualRecords": "Unusual records", "unusualRecordsLead": "IsolationForest over amplitude, noise, frequency and duration", "needMoreRecords": "The search starts once {n} records are saved. There are {have} now.", "noRecords": "No saved records yet. Compare stations for any event and the model will appear here."
+  },
+  "errors": {
+    "timeout": "The source did not respond in time. Try again later.", "network": "No connection to the server. Check your network.", "server": "The server could not complete the request. Try again later.", "validation": "Check the values in the form.",
+    "catalogue_unavailable": "The USGS catalogue is temporarily unavailable. Try again in a few minutes.", "event_not_found": "This event is not in the USGS catalogue.", "stations_unavailable": "The EarthScope station service is temporarily unavailable.", "places_unavailable": "Settlement search is temporarily unavailable.",
+    "analysis_not_found": "This analysis does not exist.", "waveform_unavailable": "the EarthScope archive did not return the record", "waveform_too_large": "the record is over 30 MB, shorten the window", "signal_too_short": "the record is too short", "filter_above_nyquist": "the upper filter frequency is too high for this record", "signal_unusable": "the record could not be processed", "internal_error": "processing error"
+  }
+}

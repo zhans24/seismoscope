@@ -3,7 +3,7 @@ from unittest.mock import patch
 
 from redis.exceptions import RedisError
 
-from seismoscope.cache import cache_key, cached_json
+from seismoscope.core.cache import cache_key, cached_json
 
 
 class FakePipeline:
@@ -64,7 +64,7 @@ class CacheTests(unittest.IsolatedAsyncioTestCase):
             calls += 1
             return {"items": [1]}
 
-        with patch("seismoscope.cache.get_redis", return_value=client):
+        with patch("seismoscope.core.cache.get_redis", return_value=client):
             first, first_status = await cached_json("events", {"limit": 10}, fetch, fresh_ttl=60, stale_ttl=120, stale_if=(RuntimeError,))
             second, second_status = await cached_json("events", {"limit": 10}, fetch, fresh_ttl=60, stale_ttl=120, stale_if=(RuntimeError,))
 
@@ -79,7 +79,7 @@ class CacheTests(unittest.IsolatedAsyncioTestCase):
         async def fetch():
             return {"items": [1]}
 
-        with patch("seismoscope.cache.get_redis", return_value=client):
+        with patch("seismoscope.core.cache.get_redis", return_value=client):
             await cached_json("events", parameters, fetch, fresh_ttl=60, stale_ttl=120, stale_if=(RuntimeError,))
             client.values.pop(cache_key("events", parameters))
 
@@ -95,7 +95,7 @@ class CacheTests(unittest.IsolatedAsyncioTestCase):
         async def fetch():
             return {"items": [1]}
 
-        with patch("seismoscope.cache.get_redis", return_value=UnavailableRedis()):
+        with patch("seismoscope.core.cache.get_redis", return_value=UnavailableRedis()):
             value, status = await cached_json("events", {}, fetch, fresh_ttl=60, stale_ttl=120, stale_if=(RuntimeError,))
 
         self.assertEqual(value, {"items": [1]})

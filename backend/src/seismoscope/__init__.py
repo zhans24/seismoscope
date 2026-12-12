@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from seismoscope!")
+"""SeismoScope: seismic event catalogue and multi-station waveform analysis."""

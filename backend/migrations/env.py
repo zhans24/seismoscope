@@ -5,9 +5,9 @@ from logging.config import fileConfig
 from alembic import context
 from sqlalchemy import engine_from_config, pool
 
-from seismoscope.db.base import Base
-from seismoscope.db import models  # noqa: F401 - registers metadata
-from seismoscope.settings import settings
+from seismoscope.analysis import models  # noqa: F401 - registers metadata
+from seismoscope.core.config import settings
+from seismoscope.core.database import Base
 
 config = context.config
 config.set_main_option("sqlalchemy.url", settings.database_url.replace("+asyncpg", "+psycopg"))

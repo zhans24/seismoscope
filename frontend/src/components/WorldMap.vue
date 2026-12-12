@@ -1,101 +1,65 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
-import { feature } from 'topojson-client'
-import { geoBounds, geoNaturalEarth1, geoPath } from 'd3-geo'
-import world from 'world-atlas/countries-110m.json'
+import { geoNaturalEarth1, geoPath } from 'd3-geo'
+import { useI18n } from 'vue-i18n'
+import { request } from '../lib/api'
+import { countries, countryName } from '../lib/countries'
+import { useFormat } from '../lib/format'
 
-const props = defineProps({
-  events: { type: Array, default: () => [] },
-  activeCountryId: { type: [String, Number], default: null },
-  activeEventId: { type: String, default: null },
-})
+const props = defineProps({ events: { type: Array, default: () => [] }, country: { type: Object, default: null } })
 const emit = defineEmits(['select-country', 'select-event'])
-const projection = geoNaturalEarth1().translate([510, 270]).scale(175)
+const { t, locale } = useI18n()
+const format = useFormat()
+
+const WIDTH = 1020
+const HEIGHT = 500
+const projection = geoNaturalEarth1().fitExtent([[6, 6], [WIDTH - 6, HEIGHT - 6]], { type: 'Sphere' })
 const path = geoPath(projection)
-const countries = feature(world, world.objects.countries).features
-const hoveredEvent = ref(null)
+const sphere = path({ type: 'Sphere' })
+const shapes = countries.map((country) => ({ country, d: path(country.shape) }))
 const boundaries = ref([])
-const mapViewport = ref(null)
-const countryPaths = computed(() => countries.map((country) => ({ ...country, d: path(country) })))
-const markers = computed(() => props.events.map((event) => ({ ...event, point: projection([event.longitude, event.latitude]) })).filter((event) => event.point))
-const boundaryPaths = computed(() => boundaries.value.map((boundary) => ({ ...boundary, d: path(boundary), type: boundary.properties?.LABEL || 'Other Boundary' })))
+const hovered = ref(null)
+const viewport = ref(null)
 
-function selectCountry(country) {
-  const [[minLongitude, minLatitude], [maxLongitude, maxLatitude]] = geoBounds(country)
-  emit('select-country', { id: country.id, name: country.properties?.name || 'Страна ' + country.id, bounds: { minLatitude, maxLatitude, minLongitude, maxLongitude } })
-}
-
-function eventLabel(event) {
-  const magnitude = event.magnitude === null || event.magnitude === undefined ? 'не указана' : 'M ' + event.magnitude.toFixed(1)
-  return magnitude + ', ' + (event.place || 'место не указано')
-}
+const radius = (magnitude) => 1.5 + Math.max(0, (magnitude ?? 3) - 3) ** 1.6 * 0.95
+// Strong events last, so that they stay on top.
+const markers = computed(() => props.events
+  .map((event) => ({ event, point: projection([event.longitude, event.latitude]), r: radius(event.magnitude) }))
+  .sort((a, b) => a.r - b.r))
+const tooltip = computed(() => hovered.value && {
+  left: `${(hovered.value.point[0] / WIDTH) * 100}%`, top: `${((hovered.value.point[1] - hovered.value.r) / HEIGHT) * 100}%`,
+  edge: hovered.value.point[0] < WIDTH * 0.18 ? 'start' : hovered.value.point[0] > WIDTH * 0.82 ? 'end' : 'middle',
+})
 
 onMounted(async () => {
-  if (window.matchMedia('(max-width: 600px)').matches && mapViewport.value) {
-    mapViewport.value.scrollLeft = (mapViewport.value.scrollWidth - mapViewport.value.clientWidth) / 2
-  }
-  try {
-    const response = await fetch('/api/v1/layers/plate-boundaries')
-    if (response.ok) boundaries.value = (await response.json()).features
-  } catch {
-    boundaries.value = []
-  }
+  const element = viewport.value
+  element.scrollLeft = (element.scrollWidth - element.clientWidth) / 2
+  // The map works without plate boundaries, so a failure here is not shown.
+  const layer = await request('/layers/plate-boundaries').catch(() => ({ features: [] }))
+  boundaries.value = layer.features.map((item) => ({ d: path(item), kind: item.properties.kind }))
 })
 </script>
 
 <template>
-  <div class="map-shell">
-    <div ref="mapViewport" class="map-viewport" tabindex="0" aria-label="Карта землетрясений; на узком экране прокручивается по горизонтали">
-      <svg viewBox="0 0 1020 540" class="world-map" aria-label="Карта мира с эпицентрами землетрясений и границами тектонических плит">
-        <rect width="1020" height="540" class="ocean" />
-        <path v-for="country in countryPaths" :key="country.id" :d="country.d" :class="['country-shape', { active: String(activeCountryId) === String(country.id) }]" tabindex="0" role="button" :aria-label="'Показать сводку: ' + (country.properties?.name || 'страна')" @click="selectCountry(country)" @keydown.enter.prevent="selectCountry(country)" @keydown.space.prevent="selectCountry(country)" />
-        <path v-for="(boundary, index) in boundaryPaths" :key="index" :d="boundary.d" :class="['boundary', boundary.type.includes('Convergent') ? 'convergent' : boundary.type.includes('Divergent') ? 'divergent' : 'transform']" />
-        <g v-for="event in markers" :key="event.id" :transform="'translate(' + event.point[0] + ',' + event.point[1] + ')'" :class="['event-marker', { active: activeEventId === event.id }]" tabindex="0" role="button" :aria-label="'Открыть анализ: ' + eventLabel(event)" @mouseenter="hoveredEvent = event" @mouseleave="hoveredEvent = null" @focus="hoveredEvent = event" @blur="hoveredEvent = null" @click="emit('select-event', event)" @keydown.enter.prevent="emit('select-event', event)" @keydown.space.prevent="emit('select-event', event)">
-          <circle :r="3 + Math.min((event.magnitude || 1) * 0.9, 6)" /><circle class="event-core" r="1.3" /><circle class="marker-hit" r="26" />
-        </g>
-        <g v-if="hoveredEvent" class="map-tooltip" :transform="'translate(' + Math.min(hoveredEvent.point[0] + 12, 775) + ',' + Math.max(hoveredEvent.point[1] - 36, 28) + ')'">
-          <rect width="230" height="48" /><text x="10" y="18">M {{ hoveredEvent.magnitude?.toFixed(1) ?? '—' }} · {{ hoveredEvent.depth_km ?? '—' }} км</text><text x="10" y="35">{{ hoveredEvent.place }}</text>
-        </g>
-      </svg>
+  <div class="world-map">
+    <div ref="viewport" class="viewport">
+      <div class="canvas">
+        <svg :viewBox="`0 0 ${WIDTH} ${HEIGHT}`" role="img" :aria-label="t('map.label')">
+          <path :d="sphere" class="ocean" />
+          <path v-for="{ country: item, d } in shapes" :key="item.key" :d="d" class="land" :class="{ active: country?.key === item.key }" @click="emit('select-country', item)"><title>{{ countryName(item, locale) }}</title></path>
+          <path v-for="(boundary, index) in boundaries" :key="index" :d="boundary.d" class="boundary" :class="boundary.kind" />
+          <g v-for="marker in markers" :key="marker.event.id" class="marker" :transform="`translate(${marker.point})`" @mouseenter="hovered = marker" @mouseleave="hovered = null" @click="emit('select-event', marker.event)">
+            <circle class="hit" :r="Math.max(marker.r + 2, 7)" /><circle class="dot" :r="marker.r" />
+          </g>
+        </svg>
+        <div v-if="hovered" class="tooltip" :class="tooltip.edge" :style="{ left: tooltip.left, top: tooltip.top }"><b>{{ format.magnitude(hovered.event.magnitude) }}</b> {{ format.place(hovered.event.place) }}<small>{{ format.time(hovered.event.time) }} · {{ format.km(hovered.event.depth_km) }}</small></div>
+      </div>
+      <slot />
     </div>
-    <div class="map-legend" aria-label="Легенда карты"><span><i class="event-dot"></i>Эпицентр</span><span><i class="conv"></i>Схождение плит</span><span><i class="div"></i>Расхождение</span><span><i class="trans"></i>Сдвиг</span></div>
+    <ul class="legend" :aria-label="t('map.legend')">
+      <li><i class="key-dot"></i>{{ t('map.epicentre') }}</li>
+      <li v-for="kind in ['convergent', 'divergent', 'transform']" :key="kind"><svg width="20" height="6" aria-hidden="true"><line x1="0" x2="20" y1="3" y2="3" class="boundary" :class="kind" /></svg>{{ t(`map.${kind}`) }}</li>
+      <li class="map-hint">{{ t('map.hint') }}</li>
+    </ul>
   </div>
 </template>
-
-<style scoped>
-.map-shell { position: relative; border: 1px solid #adc4c0; background: #d9e5e3; }
-.map-viewport { width: 100%; }
-.map-viewport:focus-visible { outline: 3px solid #2a706b; outline-offset: -3px; }
-.world-map { display: block; width: 100%; height: auto; min-height: 430px; }
-.ocean { fill: #d9e5e3; }
-.country-shape { fill: #f7f4ed; stroke: #99b5b0; stroke-width: .55; cursor: pointer; transition: fill .12s, stroke .12s; }
-.country-shape:hover, .country-shape:focus { fill: #dce9df; stroke: #356d68; outline: none; }
-.country-shape.active { fill: #b5d2c2; stroke: #174f4b; stroke-width: 1.2; }
-.boundary { fill: none; stroke-width: 1.2; pointer-events: none; }
-.convergent { stroke: #a44937; }
-.divergent { stroke: #2e7483; }
-.transform { stroke: #7e657d; stroke-dasharray: 3 2; }
-.event-marker { cursor: pointer; outline: none; }
-.event-marker circle:first-child { fill: #bd5338; stroke: #fffaf1; stroke-width: 1.2; opacity: .96; transition: fill .12s, stroke-width .12s; }
-.event-marker .event-core { fill: #5a2018; }
-.event-marker .marker-hit { fill: transparent; stroke: none; }
-.event-marker:hover circle:first-child, .event-marker:focus circle:first-child, .event-marker.active circle:first-child { fill: #8d321f; stroke-width: 2.2; }
-.map-tooltip { pointer-events: none; }
-.map-tooltip rect { fill: #173f3c; stroke: #f7f4ed; stroke-width: 1; }
-.map-tooltip text { fill: #fffaf1; font: 11px 'IBM Plex Sans', sans-serif; }
-.map-tooltip text:last-child { font-size: 10px; }
-.map-legend { position: absolute; left: 14px; bottom: 14px; display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 8px 10px; border: 1px solid #b8cbc7; background: #fffaf1e8; color: #314e4b; font: 10px 'IBM Plex Sans', sans-serif; }
-.map-legend span { display: flex; gap: 5px; align-items: center; }
-.map-legend i { display: inline-block; width: 13px; height: 3px; }
-.event-dot { width: 8px !important; height: 8px !important; border-radius: 50%; background: #bd5338; }
-.conv { background: #a44937; }
-.div { background: #2e7483; }
-.trans { background: repeating-linear-gradient(90deg, #7e657d 0 3px, transparent 3px 5px); }
-
-@media (max-width: 600px) {
-  .map-viewport { overflow-x: auto; overscroll-behavior-inline: contain; }
-  .world-map { width: 720px; max-width: none; min-height: 0; }
-  .map-legend { position: static; gap: 8px 12px; border: 0; border-top: 1px solid #b8cbc7; background: #fffaf1; font-size: 10px; }
-  .map-tooltip { display: none; }
-}
-</style>
