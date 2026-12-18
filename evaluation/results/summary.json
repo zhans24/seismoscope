@@ -1,0 +1,184 @@
+{
+  "measured_at": "2026-12-18T15:36:27+00:00",
+  "environment": {
+    "machine": "Darwin arm64",
+    "python": "3.12.12",
+    "obspy": "1.5.2",
+    "scipy": "1.18.1",
+    "numpy": "2.5.5"
+  },
+  "summary": {
+    "events": 12,
+    "requested": 102,
+    "records": 102,
+    "picked": 102,
+    "median_error_s": 0.391,
+    "mean_error_s": 1.342,
+    "p90_error_s": 2.415,
+    "max_error_s": 15.513,
+    "within_0_5s_percent": 58.82,
+    "within_1s_percent": 72.55,
+    "within_2s_percent": 86.27,
+    "worse_than_2s_percent": 13.73,
+    "worse_than_5_5s_count": 6,
+    "iasp91_median_error_s": 1.539,
+    "iasp91_within_1s_percent": 36.27,
+    "iasp91_within_2s_percent": 67.65,
+    "iasp91_max_error_s": 5.134,
+    "latency_median_s": 4.03,
+    "latency_max_s": 5.21,
+    "completeness_percent": 99.9923
+  },
+  "comparison_with_thesis": {
+    "records": {
+      "thesis": 102,
+      "now": 102,
+      "matches": true
+    },
+    "median_error_s": {
+      "thesis": 0.39,
+      "now": 0.391,
+      "matches": true
+    },
+    "within_1s_percent": {
+      "thesis": 73,
+      "now": 72.55,
+      "matches": true
+    },
+    "worse_than_2s_percent": {
+      "thesis": 14,
+      "now": 13.73,
+      "matches": true
+    },
+    "iasp91_median_error_s": {
+      "thesis": 1.54,
+      "now": 1.539,
+      "matches": true
+    },
+    "latency_median_s": {
+      "thesis": 4.0,
+      "now": 4.03,
+      "matches": true
+    },
+    "latency_max_s": {
+      "thesis": 5.2,
+      "now": 5.21,
+      "matches": true
+    },
+    "completeness_percent": {
+      "thesis": 99.99,
+      "now": 99.9923,
+      "matches": true
+    }
+  },
+  "events": [
+    {
+      "event_id": "us6000r1zv",
+      "magnitude": 5.1,
+      "place": "43 km S of Jurm, Afghanistan",
+      "requested": 9,
+      "received": 9,
+      "missing": [],
+      "seconds": 4.42
+    },
+    {
+      "event_id": "us6000sr1e",
+      "magnitude": 5.4,
+      "place": "38 km S of Jurm, Afghanistan",
+      "requested": 8,
+      "received": 8,
+      "missing": [],
+      "seconds": 3.9
+    },
+    {
+      "event_id": "us7000n8kl",
+      "magnitude": 5.1,
+      "place": "124 km SE of Kuqa, China",
+      "requested": 10,
+      "received": 10,
+      "missing": [],
+      "seconds": 4.16
+    },
+    {
+      "event_id": "us7000ty14",
+      "magnitude": 5.3,
+      "place": "82 km NE of Kuqa, China",
+      "requested": 8,
+      "received": 8,
+      "missing": [],
+      "seconds": 5.21
+    },
+    {
+      "event_id": "us7000rfgy",
+      "magnitude": 5.8,
+      "place": "136 km NNW of Tumxuk, China",
+      "requested": 7,
+      "received": 7,
+      "missing": [],
+      "seconds": 3.12
+    },
+    {
+      "event_id": "us7000sp82",
+      "magnitude": 5.2,
+      "place": "118 km SW of Turpan, China",
+      "requested": 8,
+      "received": 8,
+      "missing": [],
+      "seconds": 3.37
+    },
+    {
+      "event_id": "us6000qy97",
+      "magnitude": 5.1,
+      "place": "33 km N of Massy, Kyrgyzstan",
+      "requested": 10,
+      "received": 10,
+      "missing": [],
+      "seconds": 4.68
+    },
+    {
+      "event_id": "us6000rvxc",
+      "magnitude": 5.3,
+      "place": "27 km NNE of Nahrīn, Afghanistan",
+      "requested": 7,
+      "received": 7,
+      "missing": [],
+      "seconds": 3.62
+    },
+    {
+      "event_id": "us7000qt8u",
+      "magnitude": 5.2,
+      "place": "34 km NE of Jalālābād, Afghanistan",
+      "requested": 10,
+      "received": 10,
+      "missing": [],
+      "seconds": 4.39
+    },
+    {
+      "event_id": "us7000qtst",
+      "magnitude": 5.6,
+      "place": "40 km WSW of Asadābād, Afghanistan",
+      "requested": 7,
+      "received": 7,
+      "missing": [],
+      "seconds": 3.64
+    },
+    {
+      "event_id": "us7000qrab",
+      "magnitude": 5.1,
+      "place": "27 km SSW of Ashkāsham, Afghanistan",
+      "requested": 10,
+      "received": 10,
+      "missing": [],
+      "seconds": 4.17
+    },
+    {
+      "event_id": "us6000tlqq",
+      "magnitude": 5.2,
+      "place": "52 km SSW of Jurm, Afghanistan",
+      "requested": 8,
+      "received": 8,
+      "missing": [],
+      "seconds": 2.34
+    }
+  ]
+}
